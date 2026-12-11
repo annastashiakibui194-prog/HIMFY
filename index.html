@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIMFY - AI Video Clipper</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#09090f;color:white;font-family:Arial,sans-serif}
+header{height:75px;border-bottom:1px solid #252535;display:flex;align-items:center;justify-content:space-between;padding:0 7%;position:sticky;top:0;background:#09090f;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#a78bfa}
+nav a{color:#bbb;text-decoration:none;margin-left:22px;font-size:14px}
+.btn{background:#8b5cf6;color:white;border:0;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:65px 22px}
+.hero{text-align:center;padding:55px 0 65px}
+.tag{display:inline-block;border:1px solid #6846b8;color:#c4b5fd;padding:9px 15px;border-radius:30px;font-size:13px;margin-bottom:25px}
+h1{font-size:clamp(38px,7vw,68px);line-height:1.1;margin-bottom:20px}
+.gradient{background:linear-gradient(90deg,#a78bfa,#ec4899);background-clip:text;color:transparent}
+.hero p{color:#aaa;font-size:17px;line-height:1.7;max-width:600px;margin:0 auto 28px}
+.upload{max-width:720px;margin:auto;background:#151520;border:1px solid #343044;border-radius:18px;padding:35px;text-align:center}
+.upload-area{border:2px dashed #63518a;border-radius:14px;padding:40px 15px;margin:20px 0;cursor:pointer}
+.upload-area:hover{background:#211a32}
+.upload-area h3{margin:12px 0}
+.upload-area p{color:#999;font-size:13px}
+input[type=file]{display:none}
+#filename{color:#c4b5fd;margin:12px;font-size:14px}
+.section-title{text-align:center;font-size:30px;margin:75px 0 30px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#151520;border:1px solid #29293a;border-radius:14px;padding:25px}
+.card .emoji{font-size:30px;margin-bottom:15px}
+.card h3{margin-bottom:10px}
+.card p{color:#999;line-height:1.6;font-size:14px}
+.sponsor{background:linear-gradient(120deg,#241638,#171523);border:1px solid #594078;border-radius:16px;padding:35px;text-align:center;margin-top:60px}
+.sponsor p{color:#aaa;margin:12px 0 20px}
+footer{text-align:center;color:#777;border-top:1px solid #252535;padding:30px;margin-top:70px;font-size:13px}
+#message{color:#c4b5fd;margin-top:15px;font-size:14px}
+@media(max-width:600px){nav a{margin-left:8px;font-size:12px}header{padding:0 15px}.upload{padding:18px}main{padding-top:30px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">HIMFY.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#features">Features</a>
+<a href="#sponsor">Sponsors</a>
+</nav>
+</header>
+
+<main id="home">
+<section class="hero">
+<div class="tag">✦ THE FUTURE OF SHORT-FORM CONTENT</div>
+<h1>Turn Long Videos Into<br><span class="gradient">Viral Moments.</span></h1>
+<p>Upload your long videos and discover the moments worth sharing. Create content for TikTok, YouTube Shorts and Instagram Reels.</p>
+<button class="btn" onclick="document.getElementById('video').click()">Get Started →</button>
+</section>
+
+<section class="upload">
+<h2>🎬 Create Your Shorts</h2>
+<p style="color:#999;margin-top:10px">Upload a video to get started.</p>
+<label class="upload-area" for="video">
+<div style="font-size:42px">☁️</div>
+<h3>Drop your video here</h3>
+<p>Or tap to browse your files</p>
+<p>MP4, MOV and WebM supported</p>
+</label>
+<input id="video" type="file" accept="video/mp4,video/quicktime,video/webm">
+<div id="filename">No video selected</div>
+<button class="btn" onclick="uploadDemo()">Continue</button>
+<div id="message"></div>
+</section>
+
+<h2 class="section-title" id="features">Why Choose HIMFY?</h2>
+<section class="features">
+<div class="card"><div class="emoji">🤖</div><h3>AI Clipping</h3><p>Find interesting moments in your long-form videos with AI-powered tools.</p></div>
+<div class="card"><div class="emoji">💬</div><h3>Auto Captions</h3><p>Make your videos easier to follow with automatic subtitles.</p></div>
+<div class="card"><div class="emoji">📱</div><h3>Vertical Videos</h3><p>Create videos designed for Shorts, TikTok and Reels.</p></div>
+<div class="card"><div class="emoji">⚡</div><h3>Fast Workflow</h3><p>Organize your video projects in one simple workspace.</p></div>
+</section>
+
+<section class="sponsor" id="sponsor">
+<h2>Want to Sponsor HIMFY?</h2>
+<p>Put your brand in front of creators and video enthusiasts.</p>
+<a href="mailto:contact@himfy.com" style="color:#c4b5fd">Contact us about sponsorships →</a>
+</section>
+</main>
+
+<footer>
+<strong>HIMFY.</strong><br><br>
+Turn long videos into viral moments.<br><br>
+© 2026 HIMFY. All rights reserved.
+</footer>
+
+<script>
+const video=document.getElementById('video');
+video.addEventListener('change',function(){
+document.getElementById('filename').textContent=
+this.files.length ? 'Selected: '+this.files[0].name : 'No video selected';
+document.getElementById('message').textContent='';
+});
+function uploadDemo(){
+if(!video.files.length){
+document.getElementById('message').textContent='Please select a video first.';
+return;
+}
+document.getElementById('message').textContent='Video selected successfully! AI processing will be connected in the next development stage.';
+}
+</script>
+</body>
+</html>
